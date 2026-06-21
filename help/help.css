@@ -1,0 +1,231 @@
+/* Base Resets & Global CSS Variables */
+:root {
+    --bg-main: #f4f6f9;
+    --bg-white: #ffffff;
+    --border-color: #eaeef2;
+    --text-primary: #2d3748;
+    --text-muted: #718096;
+    --accent-color: #0076ff;
+    --accent-light: #e6f2ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.help-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Header Area styling */
+.help-hero {
+    text-align: center;
+    padding: 40px 0 60px 0;
+}
+
+.help-hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.help-hero p {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* Clear Search Bar Framework */
+.search-wrapper {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    border-radius: 14px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 16px;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 16px 16px 16px 54px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-white);
+    border-radius: 14px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+/* Categorized Cards Structure */
+.topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.topic-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.topic-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-color);
+    box-shadow: 0 8px 25px rgba(0, 76, 255, 0.05);
+}
+
+.icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background-color: var(--accent-light);
+    color: var(--accent-color);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.topic-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.topic-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.card-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent-color);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card-link i {
+    font-size: 11px;
+    transition: transform 0.2s;
+}
+
+.topic-card:hover .card-link i {
+    transform: translateX(3px);
+}
+
+/* Accordion Component Module Styles */
+.faq-section {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    padding: 35px;
+}
+
+.faq-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.accordion-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+    outline: none;
+}
+
+.faq-trigger span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding-right: 15px;
+    transition: color 0.2s;
+}
+
+.faq-trigger:hover span {
+    color: var(--accent-color);
+}
+
+.toggle-icon {
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+/* Managed state class injected via script */
+.faq-item.open .toggle-icon {
+    transform: rotate(180deg);
+    color: var(--accent-color);
+}
+
+.faq-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease-out;
+}
+
+.faq-panel p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    padding-bottom: 20px;
+}

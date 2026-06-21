@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the secode project</title>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.2.0/css/line.css">
+    <link rel="stylesheet" href="seting.css">
+
+</head>
+
+<body>
+
+    <div class="settings-container">
+        <!-- Settings Category Sidebar Navigation -->
+        <aside class="settings-sidebar">
+            <div class="sidebar-title">
+                <h2>Settings</h2>
+            </div>
+            <nav class="settings-nav">
+                <button class="nav-item active" data-section="profile">
+                    <i class="fas fa-user-circle"></i> Profile Configuration
+                </button>
+                <button class="nav-item" data-section="notifications">
+                    <i class="fas fa-bell"></i> Notification Controls
+                </button>
+                <button class="nav-item" data-section="security">
+                    <i class="fas fa-shield-alt"></i> Privacy & Security
+                </button>
+                <button class="nav-item" data-section="preferences">
+                    <i class="fas fa-sliders-h"></i> System Preferences
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace Configuration Content -->
+        <main class="settings-content">
+            <!-- Form wrapper -->
+            <form id="settingsForm">
+
+                <!-- Section: Profile -->
+                <section class="settings-section active" id="profile">
+                    <div class="section-header">
+                        <h3>Profile Configuration</h3>
+                        <p>Manage how your identity displays across active services.</p>
+                    </div>
+
+                    <div class="profile-avatar-row">
+                        <img src="../pro.jpeg" alt="Current Avatar" class="current-avatar">
+                        <div>
+                            <button type="button" class="btn-secondary">Upload New Image</button>
+                            <p class="input-tip">JPG, GIF or PNG. Max size of 2MB.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label for="username">Display Name</label>
+                            <input type="text" id="username" value="Sarah Jenkins">
+                        </div>
+                        <div class="control-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" value="sarah.j@example.com">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Notifications -->
+                <section class="settings-section" id="notifications">
+                    <div class="section-header">
+                        <h3>Notification Controls</h3>
+                        <p>Toggle system parameters for incoming activities.</p>
+                    </div>
+
+                    <div class="toggle-list">
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <label>Message Alerts</label>
+                                <p>Receive instant notifications for new chat entries.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="msgAlerts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <label>Exchange Executions</label>
+                                <p>Notify when a dynamic transaction confirms successfully.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="exchangeAlerts" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="toggle-row">
+                            <div class="toggle-info">
+                                <label>Marketing Reports</label>
+                                <p>Periodic updates regarding market pricing drops and updates.</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="marketingAlerts">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Security -->
+                <section class="settings-section" id="security">
+                    <div class="section-header">
+                        <h3>Privacy & Security</h3>
+                        <p>Enforce parameters protecting transaction liquidity states.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label for="currentPass">Current Password</label>
+                            <input type="password" id="currentPass" placeholder="••••••••">
+                        </div>
+                        <div class="control-group">
+                            <label for="newPass">New Secure Password</label>
+                            <input type="password" id="newPass" placeholder="••••••••">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section: Preferences -->
+                <section class="settings-section" id="preferences">
+                    <div class="section-header">
+                        <h3>System Preferences</h3>
+                        <p>Customize environmental regional behaviors.</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="control-group">
+                            <label for="baseCurrency">Default Market Fiat</label>
+                            <select id="baseCurrency" class="clean-select">
+                                <option value="USD">USD ($) - US Dollar</option>
+                                <option value="EUR">EUR (€) - Euro</option>
+                                <option value="GBP">GBP (£) - British Pound</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="timezone">Operational Timezone</label>
+                            <select id="timezone" class="clean-select">
+                                <option value="EST">GMT-5 Eastern Standard</option>
+                                <option value="GMT">GMT+0 Greenwich Mean</option>
+                                <option value="CET">GMT+1 Central European</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Configuration Save Footer Bar -->
+                <footer class="settings-footer">
+                    <button type="button" class="btn-text">Reset Changes</button>
+                    <button type="submit" class="btn-primary">Save Modifications</button>
+                </footer>
+
+            </form>
+        </main>
+    </div>
+    <script src="setting.js"></script>
+</body>
+
+</html>

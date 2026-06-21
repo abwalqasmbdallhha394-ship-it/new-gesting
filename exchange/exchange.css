@@ -1,0 +1,307 @@
+/* Base Resets & Global CSS Variables */
+:root {
+    --bg-main: #f4f6f9;
+    --bg-white: #ffffff;
+    --border-color: #eaeef2;
+    --text-primary: #2d3748;
+    --text-muted: #718096;
+    --accent-color: #0076ff;
+    --accent-light: #e6f2ff;
+    --success-green: #2ed573;
+    --danger-red: #ff4757;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Page Frame Structure */
+.exchange-wrapper {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 1050px;
+    align-items: flex-start;
+}
+
+/* Exchange Form Container */
+.exchange-card {
+    flex: 1.2;
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* Tab Toggles */
+.exchange-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #fafbfc;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 18px;
+    background: none;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--accent-color);
+    background-color: var(--bg-white);
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.card-body {
+    padding: 30px;
+}
+
+/* Input Fields & Groups */
+.input-group {
+    background-color: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px 20px;
+    transition: border-color 0.2s;
+}
+
+.input-group:focus-within {
+    border-color: var(--accent-color);
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.input-row input {
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    outline: none;
+    width: 65%;
+}
+
+/* Clean Custom select picker style */
+.currency-select {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-white);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    outline: none;
+}
+
+/* Middle Swap Button Separator */
+.swap-divider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: -12px 0;
+    position: relative;
+    z-index: 5;
+}
+
+.swap-icon-btn {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+}
+
+.swap-icon-btn:hover {
+    color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+/* Rate breakdown details styling */
+.rate-details {
+    margin: 24px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rate-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.rate-row span:last-child {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+/* Dynamic Action Button */
+.action-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.action-btn:hover {
+    background-color: #0062d6;
+}
+
+.action-btn:active {
+    transform: scale(0.99);
+}
+
+/* Live Market Table Sidebar panel */
+.market-watchlist {
+    flex: 0.8;
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+}
+
+.watchlist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.watchlist-header h3 {
+    font-size: 16px;
+    color: var(--text-primary);
+}
+
+.pulse-indicator {
+    font-size: 11px;
+    color: var(--success-green);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.pulse-indicator::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background-color: var(--success-green);
+    border-radius: 50%;
+    display: inline-block;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.3;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 14px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+}
+
+th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+td {
+    color: var(--text-primary);
+}
+
+.asset-fullname {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+.trend {
+    font-weight: 600;
+    text-align: right;
+}
+
+.trend.up {
+    color: var(--success-green);
+}
+
+.trend.down {
+    color: var(--danger-red);
+}
+
+/* Small screen media query adjustment */
+@media(max-width: 768px) {
+    .exchange-wrapper {
+        flex-direction: column;
+    }
+
+    .market-watchlist {
+        width: 100%;
+    }
+}

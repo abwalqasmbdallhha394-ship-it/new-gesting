@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the secode project</title>
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.2.0/css/line.css">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="exchange.css">
+
+</head>
+
+<body>
+    <nav class="container nav_container">
+        <a href="../index.html" class="nav_logo">
+            <img src="../assets/logo.png" alt="logo">
+
+        </a>
+        <div class="nav_search">
+            <i class="uil uil-search"></i>
+            <input type="search" placeholder="search">
+
+        </div>
+
+        <div class="nav_profile-wrapper">
+            <button class="nav_theme-btn">
+                <i class="uil uil-moon"></i>
+            </button>
+            <div class="nav_profile">
+                <div class="nav_profile-photo">
+                    <img src="../pro.jpeg" alt="">
+                </div>
+                <h5>Gasim Addall</h5>
+                <i class="uil uil-angle-down"></i>
+            </div>
+            <button class="nav_menu-btn">
+                <i class="uil uil-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!--/*now lot working with side */-->
+
+
+    <menu class="sidebar">
+        <a href="../index.html" class="active">
+            <i class="uil uil-create-dashboard"></i>
+            <h5>Dashboard</h5>
+            <button class="sidebar_cloce-btn">
+                <i class="uil uil-multiply"></i>
+            </button>
+        </a>
+
+        <a href="./exchage.html">
+            <i class="uil uil-exchange"></i>
+            <h5>Exchange</h5>
+        </a>
+        <a href="../wallet/wallet.html">
+            <i class="uil uil-wallet"></i>
+            <h5>Wallet</h5>
+        </a>
+        <a href="../tranactioon/transaction.html">
+            <i class="uil uil-transaction"></i>
+            <h5>Transactions</h5>
+        </a>
+
+        <a href="../analysis/analysis.html">
+            <i class="uil uil-chart"></i>
+            <h5>Analytics</h5>
+        </a>
+        <a href="../messages/messages.html">
+            <i class="uil uil-envelopes"></i>
+            <h5>Massages</h5>
+        </a>
+        <a href="">
+            <i class="uil uil-question-circle"></i>
+            <h5>Help center</h5>
+        </a>
+        <a href="">
+            <i class="uil uil-setting"></i>
+            <h5>Settings</h5>
+        </a>
+
+
+    </menu>
+
+    <div class="exchange-wrapper">
+        <main class="exchange-card">
+            <div class="exchange-tabs">
+                <button class="tab-btn active" data-tab="buy">Buy Crypto</button>
+                <button class="tab-btn" data-tab="sell">Sell Crypto</button>
+            </div>
+
+            <div class="card-body">
+                <div class="input-group">
+                    <label id="inputLabel">You Pay</label>
+                    <div class="input-row">
+                        <input type="number" id="spendAmount" value="1000" placeholder="0.00">
+                        <select id="spendCurrency" class="currency-select">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="swap-divider">
+                    <button class="swap-icon-btn" id="reverseExchange" title="Swap currencies">
+                        <i class="fas fa-arrows-up-down"></i>
+                    </button>
+                </div>
+
+                <div class="input-group">
+                    <label id="outputLabel">You Receive</label>
+                    <div class="input-row">
+                        <input type="number" id="receiveAmount" readonly placeholder="0.00">
+                        <select id="receiveCurrency" class="currency-select">
+                            <option value="BTC">BTC</option>
+                            <option value="ETH">ETH</option>
+                            <option value="SOL">SOL</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="rate-details">
+                    <div class="rate-row">
+                        <span>Guaranteed Rate</span>
+                        <span id="liveRateText">1 USD ≈ 0.000015 BTC</span>
+                    </div>
+                    <div class="rate-row">
+                        <span>Network Fee (Included)</span>
+                        <span>$1.99</span>
+                    </div>
+                </div>
+
+                <button class="action-btn" id="submitTransaction">Preview Transaction</button>
+            </div>
+        </main>
+
+        <aside class="market-watchlist">
+            <div class="watchlist-header">
+                <h3>Live Market Rates</h3>
+                <span class="pulse-indicator">Live updates</span>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>Price</th>
+                            <th>Change</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>BTC</strong> <span class="asset-fullname">Bitcoin</span></td>
+                            <td>$67,430.50</td>
+                            <td class="trend up">+2.4%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ETH</strong> <span class="asset-fullname">Ethereum</span></td>
+                            <td>$3,510.20</td>
+                            <td class="trend up">+1.8%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SOL</strong> <span class="asset-fullname">Solana</span></td>
+                            <td>$145.85</td>
+                            <td class="trend down">-0.9%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </aside>
+    </div>
+    <script src="../main.js"></script>
+    <script src="exchange.js"></script>
+</body>
+
+</html>
